@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ELMA Product Catalog">
+    <title>ELMA Products</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<main class="app">
+
+    <!-- =========================
+         WELCOME SCREEN
+    ========================== -->
+
+    <section id="welcomeScreen" class="screen welcome-screen">
+
+        <div class="logo">
+            <div class="logo-circle">E</div>
+
+            <h1>ELMA</h1>
+
+            <p>Smart Products</p>
+        </div>
+
+
+        <div class="welcome-content">
+
+            <h2>
+                Quality products<br>
+                for everyday life.
+            </h2>
+
+            <p>
+                Discover ELMA products
+                designed for comfort and quality.
+            </p>
+
+        </div>
+
+
+        <div class="auth-buttons">
+
+            <button
+                class="login-btn"
+                onclick="showProducts()"
+            >
+                Log In
+            </button>
+
+            <button
+                class="signup-btn"
+                onclick="showProducts()"
+            >
+                Sign Up
+            </button>
+
+        </div>
+
+
+        <div class="discount-card">
+
+            <div class="discount-text">
+
+                <strong>15%</strong>
+
+                <span>
+                    Special Discount
+                </span>
+
+                <small>
+                    From ELMA Store
+                </small>
+
+            </div>
+
+
+            <div class="discount-image">
+
+                <img
+                    src="https://markermarket.uz/thumb/2/c-Rea1tacrgnsGxrigSUAg/r/d/309.png"
+                    alt="ELMA product"
+                >
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PRODUCTS HOME SCREEN
+    ========================== -->
+
+    <section
+        id="productsScreen"
+        class="screen products-screen hidden"
+    >
+
+        <header class="header">
+
+            <button
+                class="icon-btn"
+                onclick="showWelcome()"
+                aria-label="Back"
+            >
+                ←
+            </button>
+
+
+            <div class="header-logo">
+                ELMA
+            </div>
+
+
+            <button
+                class="icon-btn"
+                onclick="showCart()"
+                aria-label="Cart"
+            >
+                🛒
+                <span
+                    id="cartCount"
+                    class="cart-count"
+                >
+                    0
+                </span>
+            </button>
+
+        </header>
+
+
+
+        <!-- HERO -->
+
+        <div class="hero">
+
+            <div class="hero-text">
+
+                <p>WELCOME TO ELMA</p>
+
+                <h2>
+                    Explore<br>
+                    ELMA Products
+                </h2>
+
+                <button
+                    onclick="showProductList()"
+                    class="hero-btn"
+                >
+                    Explore Products
+                </button>
+
+            </div>
+
+
+            <div class="hero-image">
+
+                <img
+                    src="https://markermarket.uz/thumb/2/c-Rea1tacrgnsGxrigSUAg/r/d/309.png"
+                    alt="ELMA product"
+                >
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CATEGORIES -->
+
+        <div class="section-title">
+
+            <h2>Categories</h2>
+
+            <button
+                onclick="showProductList()"
+                class="see-all-btn"
+            >
+                See all
+            </button>
+
+        </div>
+
+
+        <div class="categories">
+
+            <button
+                class="category-card"
+                onclick="filterCategory('Tissue')"
+            >
+
+                <div class="category-image">
+
+                    <img
+                        src="https://markermarket.uz/thumb/2/c-Rea1tacrgnsGxrigSUAg/r/d/309.png"
+                        alt="Tissue"
+                    >
+
+                </div>
+
+                <h3>Tissue</h3>
+
+                <p>ELMA Collection</p>
+
+            </button>
+
+
+
+            <button
+                class="category-card"
+                onclick="filterCategory('Paper')"
+            >
+
+                <div class="category-image">
+
+                    <img
+                        src="https://markermarket.uz/thumb/2/c-Rea1tacrgnsGxrigSUAg/r/d/309.png"
+                        alt="Paper"
+                    >
+
+                </div>
+
+                <h3>Paper</h3>
+
+                <p>ELMA Collection</p>
+
+            </button>
+
+
+
+            <button
+                class="category-card"
+                onclick="filterCategory('Napkins')"
+            >
+
+                <div class="category-image">
+
+                    <img
+                        src="https://markermarket.uz/thumb/2/c-Rea1tacrgnsGxrigSUAg/r/d/309.png"
+                        alt="Napkins"
+                    >
+
+                </div>
+
+                <h3>Napkins</h3>
+
+                <p>ELMA Collection</p>
+
+            </button>
+
+
+
+            <button
+                class="category-card"
+                onclick="filterCategory('All')"
+            >
+
+                <div class="category-image category-more">
+
+                    <span>+</span>
+
+                </div>
+
+                <h3>All Products</h3>
+
+                <p>View collection</p>
+
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         PRODUCT LIST SCREEN
+    ========================== -->
+
+    <section
+        id="productListScreen"
+        class="screen product-list-screen hidden"
+    >
+
+        <header class="header dark-header">
+
+            <button
+                class="icon-btn"
+                onclick="showProducts()"
+            >
+                ←
+            </button>
+
+
+            <div class="header-logo">
+                ELMA
+            </div>
+
+
+            <button
+                class="icon-btn"
+                onclick="showCart()"
+            >
+                🛒
+                <span
+                    id="cartCountList"
+                    class="cart-count"
+                >
+                    0
+                </span>
+            </button>
+
+        </header>
+
+
+
+        <div class="search-section">
+
+            <div class="title-row">
+
+                <div>
+
+                    <span class="small-label">
+                        ELMA STORE
+                    </span>
+
+                    <h1>Our Products</h1>
+
+                </div>
+
+            </div>
+
+
+            <div class="search-box">
+
+                <span>🔍</span>
+
+                <input
+                    id="searchInput"
+                    type="text"
+                    placeholder="Search products..."
+                    oninput="searchProducts()"
+                >
+
+            </div>
+
+
+            <!-- CATEGORY FILTER -->
+
+            <div class="filter-buttons">
+
+                <button
+                    class="filter-btn active"
+                    onclick="filterCategory('All')"
+                >
+                    All
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterCategory('Tissue')"
+                >
+                    Tissue
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterCategory('Paper')"
+                >
+                    Paper
+                </button>
+
+                <button
+                    class="filter-btn"
+                    onclick="filterCategory('Napkins')"
+                >
+                    Napkins
+                </button>
+
+            </div>
+
+        </div>
+
+
+
+        <div
+            id="productGrid"
+            class="product-grid"
+        >
+        </div>
+
+
+        <div
+            id="noProducts"
+            class="no-products hidden"
+        >
+            <div>🔎</div>
+
+            <h3>No products found</h3>
+
+            <p>
+                Try another product name or category.
+            </p>
+        </div>
+
+    </section>
+
+
+
+    <!-- =========================
+         CART SCREEN
+    ========================== -->
+
+    <section
+        id="cartScreen"
+        class="screen cart-screen hidden"
+    >
+
+        <header class="header">
+
+            <button
+                class="icon-btn"
+                onclick="showProductList()"
+            >
+                ←
+            </button>
+
+
+            <div class="header-logo">
+                ELMA
+            </div>
+
+
+            <div class="header-placeholder"></div>
+
+        </header>
+
+
+        <div class="cart-content">
+
+            <div class="cart-title">
+
+                <span class="small-label">
+                    ELMA STORE
+                </span>
+
+                <h1>Your Cart</h1>
+
+            </div>
+
+
+            <div id="cartItems"></div>
+
+
+            <div
+                id="cartSummary"
+                class="cart-summary hidden"
+            >
+
+                <div class="summary-row">
+
+                    <span>Subtotal</span>
+
+                    <strong id="cartSubtotal">
+                        0 UZS
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-row">
+
+                    <span>Delivery</span>
+
+                    <strong>
+                        Free
+                    </strong>
+
+                </div>
+
+
+                <div class="summary-total">
+
+                    <span>Total</span>
+
+                    <strong id="cartTotal">
+                        0 UZS
+                    </strong>
+
+                </div>
+
+
+                <button
+                    class="checkout-btn"
+                    onclick="checkout()"
+                >
+                    Checkout
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
